@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="pageTitle">Botpress · One-Pager Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════════
+     BUILDER VIEW
+════════════════════════════════════════════════════ -->
+    <div id="builderView">
+      <!-- Left: Form Panel -->
+      <div class="builder-panel">
+        <img src="logo_internal.svg" class="builder-logo" alt="Botpress" />
+        <div class="builder-subtitle">One-pager generator · Sales tool</div>
+
+        <div class="section-divider">Prospect</div>
+        <div class="field-group">
+          <label class="field-label">Company name *</label>
+          <input
+            class="field-input"
+            id="f-company"
+            type="text"
+            placeholder="Acme Corp"
+          />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Contact first name</label>
+            <input
+              class="field-input"
+              id="f-contact"
+              type="text"
+              placeholder="Sarah"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Your name</label>
+            <input
+              class="field-input"
+              id="f-rep"
+              type="text"
+              placeholder="Your name"
+            />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Your email</label>
+          <input
+            class="field-input"
+            id="f-email"
+            type="email"
+            placeholder="you@botpress.com"
+          />
+        </div>
+
+        <div class="section-divider">Segment</div>
+        <div class="segment-toggle">
+          <button class="seg-btn active" id="seg-ceiling">
+            Hit the ceiling<br />
+            <span style="font-weight: 400; color: var(--text3)"
+              >Tried Fin / Zendesk AI</span
+            >
+          </button>
+          <button class="seg-btn" id="seg-email">
+            No tool yet<br />
+            <span style="font-weight: 400; color: var(--text3)"
+              >Email / shared inbox</span
+            >
+          </button>
+        </div>
+        <div class="field-group" id="currentToolGroup">
+          <label class="field-label">What are they currently using?</label>
+          <select class="field-select" id="f-tool">
+            <option value="fin">Fin (Intercom)</option>
+            <option value="zendesk">Zendesk AI add-on</option>
+            <option value="both">Both Fin + Zendesk</option>
+            <option value="other">Another AI tool</option>
+          </select>
+        </div>
+
+        <div class="section-divider">Team details (for pricing)</div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Support agents</label>
+            <input
+              class="field-input"
+              id="f-agents"
+              type="number"
+              min="5"
+              max="500"
+              value="25"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Tickets / month</label>
+            <input
+              class="field-input"
+              id="f-tickets"
+              type="number"
+              min="500"
+              max="200000"
+              value="10000"
+            />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Estimated AI resolution rate</label>
+          <div class="slider-row">
+            <input
+              class="field-slider"
+              id="f-resolution"
+              type="range"
+              min="20"
+              max="80"
+              value="40"
+              step="10"
+            />
+            <span class="slider-val" id="sliderVal">40%</span>
+          </div>
+        </div>
+
+        <div class="section-divider">Discovery notes (optional)</div>
+        <div class="field-group">
+          <label class="field-label">Key pain surfaced in discovery</label>
+          <textarea
+            class="field-textarea"
+            id="f-pain"
+            placeholder="e.g. Fin escalates 40% of tickets back to the team — billing disputes and product integration queries"
+          ></textarea>
+        </div>
+
+        <button class="btn-generate" id="btn-generate">Copy shareable link</button>
+        <button class="btn-generate btn-generate--secondary" id="btn-print">Print / Save PDF</button>
+
+        <div class="hosting-note">
+          <strong>To share with prospects:</strong> Host this file on any static
+          server (Netlify, GitHub Pages, or your internal host). The generated
+          link encodes all data in the URL — no backend needed. Or use
+          <strong>Print → Save as PDF</strong> from the preview.
+        </div>
+      </div>
+
+      <!-- Right: Live Preview -->
+      <div class="preview-wrapper">
+        <div class="preview-topbar">
+          <span class="preview-label">LIVE PREVIEW</span>
+        </div>
+        <div id="previewContainer"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+     VIEWER VIEW (prospect sees this)
+════════════════════════════════════════════════════ -->
+    <div id="viewerView">
+      <div class="viewer-topbar">
+        <a href="#" id="btn-print-viewer" class="btn-generate viewer-topbar-print">Print / Save PDF</a>
+      </div>
+      <div class="viewer-content">
+        <div id="viewerContainer"></div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
