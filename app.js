@@ -67,6 +67,7 @@ function buildOnePager(data) {
     tickets,
     resolution,
     pain,
+    showPricing = true,
   } = data;
   const pricing = calcPricing(agents, tickets, resolution);
   const date = new Date().toLocaleDateString("en-US", {
@@ -158,6 +159,7 @@ function buildOnePager(data) {
     </div>
 
 
+    ${showPricing ? `
     <div class="op-pricing">
       <div class="op-pricing-header">
         <div class="op-pricing-headline">
@@ -211,7 +213,7 @@ function buildOnePager(data) {
         Botpress: $750/mo Team base, 1,500 conversations included, $0.50 overage.
         Estimates based on ${resolution}% AI resolution rate.
       </div>
-    </div>
+    </div>` : ""}
 
     <div class="op-proof">
       ${proofPoints.map(renderProof).join("")}
@@ -257,6 +259,7 @@ function getFormData() {
     tickets: parseInt(document.getElementById("f-tickets").value) || 10000,
     resolution: parseInt(document.getElementById("f-resolution").value) || 40,
     pain: document.getElementById("f-pain").value.trim(),
+    showPricing: document.getElementById("f-show-pricing").checked,
   };
 }
 
@@ -331,6 +334,7 @@ function setupListeners() {
   );
 
   document.getElementById("f-tool").addEventListener("change", updatePreview);
+  document.getElementById("f-show-pricing").addEventListener("change", updatePreview);
   document.getElementById("f-resolution").addEventListener("input", () => {
     updateSliderVal();
     updatePreview();
